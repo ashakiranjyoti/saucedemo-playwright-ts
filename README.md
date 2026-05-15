@@ -143,15 +143,47 @@ Playwright automatically generates an HTML report in `playwright-report/`.
 
 ---
 
-## 🤖 CI/CD with GitHub Actions
+## 📊 Allure Reports
 
-Tests run automatically on every push and pull request to `main`/`master`. The workflow:
+### Run locally
+
+```bash
+# Run tests (generates allure-results/)
+npm test
+
+# Generate and open the report
+npx allure serve allure-results
+```
+
+### View on GitHub Pages
+
+After every push to `main`, the Allure report is automatically published to:
+
+```
+https://ashakiranjyoti.github.io/saucedemo-playwright-ts/
+```
+
+The report includes:
+- ✅ Pass / ❌ Fail breakdown per suite
+- 📈 Trend history across runs
+- 🔍 Per-test logs, steps, and screenshots on failure
+- ⏱️ Duration timeline
+
+---
+
+## 🤖 CI/CD
+
+Tests run automatically on every push and pull request to `main` via **GitHub Actions**.
+
+The pipeline:
 1. Checks out the code
-2. Installs Node.js (LTS)
-3. Installs dependencies via `npm ci`
+2. Sets up Node.js (LTS)
+3. Installs dependencies
 4. Installs Playwright browsers
 5. Runs all tests
-6. Uploads the HTML report as an artifact (retained 30 days)
+6. Generates Allure report
+7. Publishes report to GitHub Pages
+8. Uploads HTML report as artifact (30-day retention)
 
 ---
 
